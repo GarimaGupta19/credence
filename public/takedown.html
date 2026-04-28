@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | Automated Takedown Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #ef4444; border-radius: 4px; }
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+        .platform-tab.active {
+            background: rgba(239,68,68,0.1);
+            border-color: rgba(239,68,68,0.6);
+            color: #fca5a5;
+        }
+        @keyframes copy-flash { 0%{background:rgba(16,185,129,0.3)} 100%{background:transparent} }
+        .copy-flash { animation: copy-flash .8s ease-out; }
+    </style>
+</head>
+<body class="bg-[#030303] text-gray-100 font-sans antialiased bg-grid overflow-x-hidden selection:bg-red-500 selection:text-black">
+
+<nav class="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-red-500/20">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 text-sm font-mono text-gray-400 hover:text-white transition-colors">← Return to Core</a>
+        <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+            <span class="text-xs font-mono tracking-widest text-red-400 uppercase">Takedown Console</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-xs font-mono text-gray-500 uppercase tracking-widest">
+            <a href="registry.html" class="hover:text-emerald-400 transition-colors">Registry</a>
+            <a href="legal.html" class="hover:text-indigo-400 transition-colors">Legal</a>
+            <a href="impact.html" class="hover:text-emerald-400 transition-colors">SDG 16</a>
+        </div>
+    </div>
+</nav>
+
+<main class="relative pt-28 pb-24 px-6 min-h-screen">
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[700px] bg-[radial-gradient(ellipse_at_top,_rgba(239,68,68,0.15)_0%,_transparent_70%)] pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <header class="mb-12 border-b border-white/10 pb-8">
+            <p class="text-red-400 font-mono text-xs tracking-[0.4em] uppercase mb-3">Phase III :: Automated Remediation</p>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Automated Takedown Console</h1>
+            <p class="text-base text-gray-400 max-w-3xl font-light leading-relaxed">
+                A SEV-1 deepfake doesn't need a paragraph in the dashboard — it needs a payload sitting in the right inbox within minutes. This console converts a Credence audit into <span class="text-white">platform-correct, statute-cited takedown notices</span> for the six largest distribution surfaces.
+            </p>
+        </header>
+
+        <!-- INPUT -->
+        <section class="bg-black/70 backdrop-blur-xl border border-red-500/30 rounded-2xl p-8 mb-8 shadow-[0_0_40px_rgba(239,68,68,0.08)]">
+            <h2 class="text-lg font-bold text-white mb-6">Step 1 — Identify the Asset</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Asset Hash</label>
+                    <input id="hashIn" type="text" placeholder="CRED-EDGE-SHA256-…"
+                           class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Hosting URL</label>
+                    <input id="urlIn" type="url" placeholder="https://x.com/…"
+                           class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Audit Certificate URL</label>
+                    <input id="auditIn" type="url" placeholder="https://credence.ai/audit/…"
+                           class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Complainant Name</label>
+                    <input id="nameIn" type="text" placeholder="Jane Doe, Counsel"
+                           class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Contact Email</label>
+                    <input id="emailIn" type="email" placeholder="legal@example.com"
+                           class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Severity</label>
+                    <select id="sevIn" class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-red-500 focus:outline-none">
+                        <option value="SEV-1">SEV-1 (Critical)</option>
+                        <option value="SEV-2">SEV-2 (High)</option>
+                        <option value="SEV-3">SEV-3 (Moderate)</option>
+                    </select>
+                </div>
+            </div>
+            <button id="generate" class="mt-6 bg-red-500 text-white font-bold text-sm uppercase tracking-widest py-3 px-8 rounded-xl hover:bg-white hover:text-red-600 transition-all shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+                Generate Payloads ⚡
+            </button>
+        </section>
+
+        <!-- PLATFORM TABS -->
+        <section class="bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+            <h2 class="text-lg font-bold text-white mb-6">Step 2 — Pick the Platform</h2>
+            <div class="flex flex-wrap gap-3 mb-8" id="tabRow">
+                <button data-tab="x"        class="platform-tab active px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">X / Twitter</button>
+                <button data-tab="meta"     class="platform-tab px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">Meta</button>
+                <button data-tab="youtube"  class="platform-tab px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">YouTube</button>
+                <button data-tab="telegram" class="platform-tab px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">Telegram</button>
+                <button data-tab="dmca"     class="platform-tab px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">DMCA §512</button>
+                <button data-tab="cease"    class="platform-tab px-5 py-2 text-xs font-mono uppercase tracking-widest border border-white/10 rounded-lg transition-all">Cease & Desist</button>
+            </div>
+
+            <div class="bg-[#050505] border border-gray-800 rounded-xl p-1 mb-4">
+                <div class="bg-black/80 px-5 py-3 flex justify-between items-center border-b border-gray-800">
+                    <span id="payloadTitle" class="text-xs font-mono text-red-400 uppercase tracking-widest">X / Twitter — Manipulated Media Report</span>
+                    <div class="flex gap-2">
+                        <button id="copyBtn" class="text-[10px] font-mono text-gray-400 hover:text-white border border-white/10 px-3 py-1 rounded uppercase tracking-widest transition-colors">Copy</button>
+                        <button id="mailBtn" class="text-[10px] font-mono text-gray-400 hover:text-white border border-white/10 px-3 py-1 rounded uppercase tracking-widest transition-colors">Mail</button>
+                        <button id="dlBtn"   class="text-[10px] font-mono text-gray-400 hover:text-white border border-white/10 px-3 py-1 rounded uppercase tracking-widest transition-colors">Download</button>
+                    </div>
+                </div>
+                <textarea id="payload" readonly class="w-full h-96 bg-transparent text-xs text-gray-200 font-mono p-5 resize-none focus:outline-none leading-relaxed"></textarea>
+            </div>
+            <p class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">All payloads are statute-cited and ready for submission. Audit URL must be reachable for a compliant filing.</p>
+        </section>
+
+        <!-- SUBMIT ENDPOINTS -->
+        <section class="mt-8 bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+            <h2 class="text-lg font-bold text-white mb-6">Step 3 — Submission Endpoints</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <a href="https://help.x.com/en/forms/safety-and-sensitive-content/synthetic-or-manipulated-media" target="_blank" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">X — Manipulated Media Form</p>
+                    <p class="text-gray-300 truncate">help.x.com/forms/safety/synthetic-or-manipulated-media</p>
+                </a>
+                <a href="https://www.facebook.com/help/contact/144059062408922" target="_blank" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">Meta — IP / Identity Form</p>
+                    <p class="text-gray-300 truncate">facebook.com/help/contact/144059062408922</p>
+                </a>
+                <a href="https://www.youtube.com/copyright_complaint_form" target="_blank" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">YouTube — DMCA Webform</p>
+                    <p class="text-gray-300 truncate">youtube.com/copyright_complaint_form</p>
+                </a>
+                <a href="mailto:abuse@telegram.org" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">Telegram — Abuse Inbox</p>
+                    <p class="text-gray-300 truncate">abuse@telegram.org</p>
+                </a>
+                <a href="https://support.google.com/legal/answer/3110420" target="_blank" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">Google — DMCA Webform</p>
+                    <p class="text-gray-300 truncate">support.google.com/legal/answer/3110420</p>
+                </a>
+                <a href="https://cybercrime.gov.in/" target="_blank" class="bg-[#0a0a0a] border border-white/10 hover:border-red-500/50 p-4 rounded-xl transition-all">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-red-400 mb-1">India — National Cybercrime Reporting</p>
+                    <p class="text-gray-300 truncate">cybercrime.gov.in</p>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ts = () => new Date().toISOString();
+
+const TEMPLATES = {
+    x: ctx => `X / TWITTER — MANIPULATED MEDIA REPORT
+Submission timestamp: ${ts()}
+
+To: X Trust & Safety
+Re: Manipulated media policy violation — ${ctx.sev}
+
+Asset cryptographic fingerprint:  ${ctx.hash}
+Hosting URL:                      ${ctx.url}
+Forensic audit certificate:       ${ctx.audit}
+
+The above asset has been independently verified as MANIPULATED by the Credence
+AuraGuard Core. The audit identifies generative-adversarial markers, lip-sync
+desynchronisation, and/or photometric drift inconsistent with the registered
+authentic source.
+
+Statutory basis:
+  - India: Information Technology Act §66D (cheating by personation)
+  - India: Bharatiya Nyaya Sanhita §318, §336, §356
+  - EU:    AI Act Art. 50(4) (deepfake disclosure failure)
+  - USA:   TAKE IT DOWN Act where NCII deepfake abuse is involved; otherwise DMCA, identity, election, or securities-law remedies as applicable
+
+Pursuant to X's Synthetic and Manipulated Media policy, we request immediate
+removal and label-application across mirrored copies of this asset hash.
+
+Complainant:  ${ctx.name}
+Email:        ${ctx.email}
+Signed under penalty of perjury that the foregoing is true and correct.`,
+
+    meta: ctx => `META — INTELLECTUAL PROPERTY / IDENTITY ABUSE REPORT
+Submission timestamp: ${ts()}
+
+To: Meta Platforms (Facebook / Instagram / WhatsApp / Threads)
+Re: Synthetic media impersonation — ${ctx.sev}
+
+Asset cryptographic fingerprint:  ${ctx.hash}
+Hosting URL:                      ${ctx.url}
+Forensic audit certificate:       ${ctx.audit}
+
+The above asset has been forensically determined to be a MANIPULATED
+representation of an identifiable natural person. We request that Meta
+exercise its obligations under Community Standards on Manipulated Media and
+the Identity / Personation policy.
+
+Statutory basis:
+  - India: IT Act §66C (identity theft), §66D (cheating by personation),
+           §66E (privacy violation)
+  - India: BNS §356 (defamation)
+  - EU:    AI Act Art. 50 (transparency obligations, including Art. 50(4) deepfake disclosure)
+  - GDPR Art. 17 (right to erasure of biometric likeness)
+
+Complainant:  ${ctx.name}
+Email:        ${ctx.email}
+Signed under penalty of perjury.`,
+
+    youtube: ctx => `YOUTUBE — COPYRIGHT / SYNTHETIC CONTENT NOTICE
+Submission timestamp: ${ts()}
+
+To: YouTube Legal Removals
+Re: DMCA + Synthetic Content policy violation — ${ctx.sev}
+
+1. Copyrighted work / source identity:
+   Asset hash (Credence registry): ${ctx.hash}
+2. Infringing material URL:
+   ${ctx.url}
+3. Forensic audit certificate:
+   ${ctx.audit}
+
+I have a good-faith belief that the use of the material described above is
+not authorised by the copyright owner, its agent, or the law. I declare,
+under penalty of perjury, that the information in this notification is
+accurate and that I am authorised to act on behalf of the owner of the
+exclusive right that is allegedly infringed.
+
+Statutory basis:
+  - 17 USC §512 (DMCA)
+  - 17 USC §1202 (copyright management information integrity)
+  - TAKE IT DOWN Act where non-consensual intimate imagery is involved
+
+Complainant:  ${ctx.name}
+Email:        ${ctx.email}
+Physical or electronic signature: /s/ ${ctx.name}`,
+
+    telegram: ctx => `TELEGRAM — ABUSE NOTICE
+To:    abuse@telegram.org
+Subject: Manipulated synthetic media propagation — ${ctx.sev} — ${ctx.hash}
+Submission timestamp: ${ts()}
+
+Dear Telegram Trust & Safety,
+
+The channel(s) accessible at ${ctx.url} are propagating an asset that
+has been forensically verified as MANIPULATED by the Credence AuraGuard
+Core.
+
+Asset cryptographic fingerprint:  ${ctx.hash}
+Audit certificate:                ${ctx.audit}
+
+The propagation pattern is consistent with deliberate compression-
+delta laundering, in which Telegram's native re-encoding is exploited
+to mutate the file signature so as to evade hash filters. We request
+immediate channel-level remediation.
+
+Statutory basis:
+  - India: IT Act §66D, IT Rules 2021 Rule 3(1)(b)(v) (synthetic media)
+  - India: BNS §318, §336
+  - EU:    AI Act Art. 50(4)
+  - USA:   TAKE IT DOWN Act where non-consensual intimate imagery is involved
+
+Complainant:  ${ctx.name}
+Email:        ${ctx.email}`,
+
+    dmca: ctx => `DMCA TAKEDOWN NOTICE — 17 USC §512(c)(3)
+Submission timestamp: ${ts()}
+
+1. Identification of the copyrighted work:
+   Registered authentic master, Credence Proof-of-Truth Registry.
+   Asset cryptographic fingerprint: ${ctx.hash}
+
+2. Identification of the infringing material:
+   URL: ${ctx.url}
+
+3. Audit certificate evidencing manipulation:
+   ${ctx.audit}
+
+4. Contact information:
+   Name:  ${ctx.name}
+   Email: ${ctx.email}
+
+5. Good-faith statement:
+   I have a good-faith belief that the use of the material described
+   above is not authorised by the copyright owner, its agent, or the law.
+
+6. Accuracy & authority:
+   I declare, under penalty of perjury, that the information in this
+   notification is accurate and that I am authorised to act on behalf
+   of the owner of the exclusive right that is allegedly infringed.
+
+Signature: /s/ ${ctx.name}
+Date:      ${ts()}`,
+
+    cease: ctx => `LEGAL NOTICE — CEASE AND DESIST
+Submission timestamp: ${ts()}
+
+VIA EMAIL — ${ctx.email}
+Re: Manipulated synthetic media — Cease & Desist demand — ${ctx.sev}
+
+You are hereby formally notified that the asset bearing cryptographic
+fingerprint ${ctx.hash}, presently hosted at ${ctx.url}, has been
+independently and forensically verified as MANIPULATED by the
+Credence AuraGuard Core. The forensic audit is annexed at:
+${ctx.audit}.
+
+Continued publication, transmission, or distribution of the said asset
+constitutes a contravention of, inter alia:
+
+  (a) IT Act 2000 §66C, §66D, §66E (India);
+  (b) Bharatiya Nyaya Sanhita 2023 §318, §336, §356 (India);
+  (c) Indian Evidence Act §65B (admissibility certification);
+  (d) U.S. TAKE IT DOWN Act where NCII deepfake abuse is involved;
+  (e) EU AI Act Art. 50(4);
+  (f) GDPR Art. 17 — right to erasure;
+  (g) 17 USC §512 (DMCA) — safe-harbour conditions.
+
+You are hereby called upon to:
+  1. Cease and desist all publication of the said asset within 48 hours;
+  2. Issue a public retraction in the same medium and prominence;
+  3. Confirm compliance in writing to ${ctx.email}.
+
+Failure to comply will compel us to pursue all civil and criminal
+remedies, including but not limited to injunctive relief, statutory
+damages of up to USD 150,000 per work (DMCA), and administrative
+fines of up to 3% of global turnover (EU AI Act).
+
+This notice is issued without prejudice to any other rights and
+remedies, all of which are expressly reserved.
+
+For and on behalf of the complainant,
+${ctx.name}
+${ctx.email}`,
+};
+
+const TITLES = {
+    x:        "X / Twitter — Manipulated Media Report",
+    meta:     "Meta — IP / Identity Abuse Report",
+    youtube:  "YouTube — Copyright / Synthetic Content Notice",
+    telegram: "Telegram — Abuse Notice",
+    dmca:     "DMCA §512 — Takedown Notice",
+    cease:    "Cease & Desist — Legal Notice",
+};
+
+let activeTab = 'x';
+let lastCtx = null;
+
+function ctx() {
+    return {
+        hash:  $('hashIn').value.trim()  || 'CRED-EDGE-SHA256-UNDEFINED',
+        url:   $('urlIn').value.trim()   || 'https://example.com/asset',
+        audit: $('auditIn').value.trim() || 'https://credence.ai/audit/UNDEFINED',
+        name:  $('nameIn').value.trim()  || 'Authorised Complainant',
+        email: $('emailIn').value.trim() || 'legal@example.com',
+        sev:   $('sevIn').value,
+    };
+}
+
+function render() {
+    lastCtx = ctx();
+    $('payload').value = TEMPLATES[activeTab](lastCtx);
+    $('payloadTitle').textContent = TITLES[activeTab];
+}
+
+document.querySelectorAll('.platform-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeTab = tab.dataset.tab;
+        render();
+    });
+});
+
+$('generate').addEventListener('click', render);
+
+$('copyBtn').addEventListener('click', async () => {
+    await navigator.clipboard.writeText($('payload').value);
+    $('payload').classList.add('copy-flash');
+    setTimeout(() => $('payload').classList.remove('copy-flash'), 800);
+    $('copyBtn').textContent = '✓ Copied';
+    setTimeout(() => $('copyBtn').textContent = 'Copy', 1500);
+});
+
+$('mailBtn').addEventListener('click', () => {
+    const subj = encodeURIComponent(`[${ctx().sev}] Credence Takedown — ${ctx().hash.slice(0,16)}`);
+    const body = encodeURIComponent($('payload').value);
+    const to = activeTab === 'telegram' ? 'abuse@telegram.org'
+             : activeTab === 'cease'    ? '' : '';
+    window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+});
+
+$('dlBtn').addEventListener('click', () => {
+    const blob = new Blob([$('payload').value], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `credence_${activeTab}_${ctx().hash.slice(0,12)}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+});
+
+// Pre-fill from URL params (?hash=…&url=…&audit=…)
+const params = new URLSearchParams(location.search);
+if (params.get('hash'))  $('hashIn').value  = params.get('hash');
+if (params.get('url'))   $('urlIn').value   = params.get('url');
+if (params.get('audit')) $('auditIn').value = params.get('audit');
+
+render();
+</script>
+</body>
+</html>

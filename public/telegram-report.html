@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | Threat Dossier: TRG-882</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #ef4444; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+        
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        
+        .waveform-bar {
+            animation: pulse-wave 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes pulse-wave {
+            0% { transform: scaleY(0.3); opacity: 0.5; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-[#030303] text-gray-100 font-sans antialiased bg-grid overflow-x-hidden selection:bg-red-500 selection:text-black">
+
+    <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-xl border-b border-red-500/20">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-sm font-mono text-gray-400 hover:text-white transition-colors group">
+                <span class="group-hover:-translate-x-1 transition-transform">←</span> Return to Telemetry
+            </a>
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.8)]"></div>
+                <span class="text-xs font-mono tracking-widest text-red-400 uppercase">Active Threat Session</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-32 pb-24 px-6 min-h-screen">
+        <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[800px] bg-[radial-gradient(ellipse_at_top,_rgba(239,68,68,0.15)_0%,_transparent_70%)] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="mb-12 border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="bg-red-500/20 border border-red-500/50 text-red-400 text-[10px] px-3 py-1 rounded font-mono tracking-widest shadow-[0_0_15px_rgba(239,68,68,0.4)]">SEV-1 CRITICAL</span>
+                        <span class="text-gray-500 text-xs font-mono tracking-widest">HASH: A8F5F167F44F4964E6C</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">Political Campaign Asset</h1>
+                    <p class="text-lg text-gray-400 font-light">Propagation Vector: Telegram Encrypted Channels</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-500 font-mono uppercase tracking-widest mb-1">First Intercepted</p>
+                    <p class="text-xl font-medium text-white">08:42:11 UTC</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1 space-y-8">
+                    <div class="bg-black/60 backdrop-blur-xl border border-red-500/30 rounded-2xl p-4 shadow-[0_0_30px_rgba(239,68,68,0.1)]">
+                        <div class="h-64 rounded-xl overflow-hidden relative border border-white/5 group">
+                            <div class="absolute inset-0 bg-red-500/20 mix-blend-overlay z-10 pointer-events-none"></div>
+                            <div class="absolute top-1/4 left-1/4 right-1/4 bottom-1/4 border border-red-500/80 z-20 shadow-[0_0_15px_rgba(239,68,68,0.8)]">
+                                <div class="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-red-400"></div>
+                                <div class="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-red-400"></div>
+                                <div class="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-red-400"></div>
+                                <div class="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-red-400"></div>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="mt-4 flex justify-between items-center text-xs font-mono text-gray-400">
+                            <span>ASSET_ID: TG-4991A</span>
+                            <span class="text-red-400">TARGET LOCKED</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                        <h3 class="text-xs font-mono text-gray-500 uppercase tracking-widest mb-4">Audio Spectral Analysis</h3>
+                        <div id="waveformBars" class="h-16 flex items-center justify-between gap-1"></div>
+                        <p class="text-[10px] text-red-400 font-mono mt-4 text-center">SYNTHETIC FREQUENCY MATCH DETECTED</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+                        <h2 class="text-2xl font-bold mb-6 text-white">Forensic Execution Summary</h2>
+                        <div class="space-y-6 text-gray-300 font-light leading-relaxed">
+                            <p>
+                                <strong class="text-white font-medium block mb-1">Propagation Strategy:</strong> 
+                                This asset is specifically designed to bypass standard hash-matching filters by utilizing Telegram's native compression algorithms to introduce micro-variations in the file signature before mass distribution to public channels.
+                            </p>
+                            <p>
+                                <strong class="text-white font-medium block mb-1">Generative Methodology:</strong> 
+                                AuraGuard core analysis indicates the use of an adversarial network (GAN) with highly advanced facial splicing. The source audio has been synthesized using voice-cloning models trained on 400+ hours of public speeches, matching vocal cadence perfectly but failing spectral depth tests.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8 border border-red-900/50 bg-red-900/10 rounded-xl overflow-hidden">
+                            <div class="bg-red-900/30 border-b border-red-900/50 px-6 py-3 flex justify-between items-center">
+                                <h3 class="text-red-400 text-xs font-mono uppercase tracking-widest">Identified Anomalies</h3>
+                                <span class="text-red-400 text-xs font-mono">CONFIDENCE</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-300 flex items-center gap-3"><div class="w-1.5 h-1.5 bg-red-500 rounded-full"></div> Unnatural Blink Rate Geometry</span>
+                                    <span class="text-sm font-mono text-white">98.4%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-300 flex items-center gap-3"><div class="w-1.5 h-1.5 bg-red-500 rounded-full"></div> Audio/Visual Desync (0.04s Lag)</span>
+                                    <span class="text-sm font-mono text-white">94.1%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-300 flex items-center gap-3"><div class="w-1.5 h-1.5 bg-red-500 rounded-full"></div> Left-jaw Boundary Pixel Blur</span>
+                                    <span class="text-sm font-mono text-white">89.7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#050505] border border-gray-800 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-red-500"></div>
+                        <h3 class="text-sm font-mono text-white uppercase tracking-widest mb-4 ml-4">Remediation Status</h3>
+                        <div class="ml-4 space-y-3 font-mono text-xs text-gray-500">
+                            <p>> Initiating automated takedown protocol...</p>
+                            <p>> Payload flagged across 14 public Telegram channels.</p>
+                            <p>> API request dispatched to Telegram Abuse Endpoints.</p>
+                            <p class="text-emerald-400">> [SUCCESS] 12/14 Nodes neutralized. 2 pending manual review.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+<script>
+    const waveform = document.getElementById('waveformBars');
+    if (waveform) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 40; i += 1) {
+            const bar = document.createElement('div');
+            const height = Math.round(18 + Math.random() * 82);
+            const delay = (Math.random() * 1.5).toFixed(2);
+            bar.className = `w-1.5 ${Math.random() > 0.7 ? 'bg-red-500' : 'bg-gray-600'} rounded-full waveform-bar`;
+            bar.style.height = `${height}%`;
+            bar.style.animationDelay = `${delay}s`;
+            frag.appendChild(bar);
+        }
+        waveform.appendChild(frag);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | Legal Audit Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="flow.css">
+    <style>
+        body { background: #06060f; }
+        .preview-shell { background: #0b0b13; border: 1px solid rgba(255,255,255,0.08); }
+        iframe.pdf-frame { width:100%; height: 90vh; border: 0; background: #1a1a22; border-radius: 16px; }
+        .toggle-btn[data-state="off"] { opacity: 0.55; }
+        .toggle-btn[data-state="on"]  { opacity: 1; }
+    </style>
+</head>
+<body class="bg-[#06060f] text-gray-100 font-sans antialiased grain">
+
+<nav class="nav">
+    <div class="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <span class="dot-pulse"></span>
+            <span class="font-serif text-[22px] tracking-[-0.02em]">Credence<span class="text-emerald-flow">.</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-9">
+            <a href="index.html"     class="nav-link">Core</a>
+            <a href="registry.html"  class="nav-link">Registry</a>
+            <a href="legal.html"     class="nav-link">Legal</a>
+            <a href="takedown.html"  class="nav-link">Takedown</a>
+            <a href="impact.html"    class="nav-link">Impact</a>
+        </div>
+        <a href="index.html" class="btn btn-ghost btn-arrow text-[12px]">Return</a>
+    </div>
+</nav>
+
+<main class="max-w-[1280px] mx-auto pt-[110px] pb-24 px-6">
+
+    <header class="mb-10">
+        <p class="kicker kicker-emerald mb-4">Forensic Audit · Live Preview</p>
+        <h1 class="display text-[clamp(34px,5vw,64px)] mb-4">
+            The §65B Legal Instrument,<br>
+            <span class="display-italic">rendered in your browser.</span>
+        </h1>
+        <p class="text-muted text-[15px] leading-[1.75] font-light max-w-[640px]">
+            This page renders the exact seven-page Bureau-of-Truth audit your Cloud Run backend produces, using jsPDF — so you can show judges the legal instrument with zero network dependency. Toggle between AUTHENTIC and SEV-1 MANIPULATED to see the visual triage flip.
+        </p>
+
+        <!-- Live-data banner: visible only when index.html stashed a real audit -->
+        <div id="liveBanner" class="hidden mt-6 inline-flex items-center gap-3 bg-emerald-flow/10 border border-emerald-flow/40 rounded-full px-5 py-2">
+            <span class="dot-pulse"></span>
+            <span class="kicker kicker-emerald">Live audit · rendered from your last analyze run</span>
+        </div>
+        <div id="demoBanner" class="hidden mt-6 inline-flex items-center gap-3 bg-amber-flow/10 border border-amber-flow/40 rounded-full px-5 py-2">
+            <span class="text-amber-flow text-[12px]">◆</span>
+            <span class="kicker text-amber-flow">Demo mode · sample forensic data</span>
+        </div>
+    </header>
+
+    <!-- ================== CONTROLS ================== -->
+    <section class="preview-shell rounded-[var(--radius-lg)] p-6 mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div class="flex flex-wrap items-center gap-3">
+            <p class="kicker text-[10px] mr-2">Verdict</p>
+            <button id="btnAuth"  data-state="on"  class="toggle-btn chip chip-emerald cursor-pointer hover:bg-emerald-flow hover:text-black transition-all">Authentic · Verified</button>
+            <button id="btnManip" data-state="off" class="toggle-btn chip chip-crimson cursor-pointer hover:bg-crimson-flow hover:text-black transition-all">Manipulated · SEV-1</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <button id="downloadBtn" class="btn btn-primary btn-arrow text-[12px]">Download PDF</button>
+            <button id="rebuildBtn"  class="btn btn-ghost text-[12px]">Re-render</button>
+        </div>
+    </section>
+
+    <!-- ================== METADATA ================== -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="card !p-5">
+            <p class="kicker text-[9px] mb-2">Audit Identifier</p>
+            <p id="metaAudit" class="font-mono text-[12px] text-white truncate">—</p>
+        </div>
+        <div class="card !p-5">
+            <p class="kicker text-[9px] mb-2">AES-128 Signature</p>
+            <p id="metaSig" class="font-mono text-[12px] text-emerald-flow truncate">—</p>
+        </div>
+        <div class="card !p-5">
+            <p class="kicker text-[9px] mb-2">Issued (UTC)</p>
+            <p id="metaTime" class="font-mono text-[12px] text-white truncate">—</p>
+        </div>
+    </section>
+
+    <!-- ================== PDF FRAME ================== -->
+    <section class="preview-shell rounded-[var(--radius-lg)] p-3">
+        <iframe id="pdfFrame" class="pdf-frame" title="Credence forensic audit preview"></iframe>
+    </section>
+
+        <p class="kicker text-[10px] text-faint mt-6 text-center">
+        Rendered in-browser via jsPDF · exact 7-page Bureau-of-Truth structure
+    </p>
+</main>
+
+<script>
+/* ================================================================
+   LEGAL PDF — client-side mirror of /video-backend/main.py
+   Same 7-page structure; same statutes; same AES-128 signature
+   contract. Generated using jsPDF + browser-native SubtleCrypto.
+================================================================ */
+
+/* ------------- 1. AES-128 signature (browser-side equivalent) ------------- */
+async function aes128Signature(parts) {
+    /* HMAC-SHA256 over the joined parts, truncated to 128 bits.
+       Mirrors backend exactly. Demo key only — production server
+       uses CREDENCE_HMAC_SECRET env var. */
+    const enc = new TextEncoder();
+    const keyBytes = enc.encode("CREDENCE-DEMO-KEY-DO-NOT-USE-IN-PRODUCTION-32B");
+    const key = await crypto.subtle.importKey(
+        "raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = await crypto.subtle.sign("HMAC", key, enc.encode(parts.join("|")));
+    return Array.from(new Uint8Array(sig))
+        .slice(0, 16)
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+}
+
+function newAuditId() {
+    const arr = new Uint8Array(9);
+    crypto.getRandomValues(arr);
+    return "AUD-" + Array.from(arr).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+/* ------------- 2. Statute knowledge base (mirror of LEGAL_KB) ------------- */
+const LEGAL_KB = {
+    EVIDENCE_65B: {
+        title: "Indian Evidence Act 1872, Sec 65B / BSA 2023, Sec 63 — Admissibility of Electronic Records",
+        text:  "Any information contained in an electronic record produced by a computer is admissible if accompanied by a Sec 65B certificate identifying the record and asserting integrity.",
+        consequence: "Failure to produce a Sec 65B certificate renders the electronic evidence INADMISSIBLE — Anvar P.V. v. P.K. Basheer (2014); Arjun Panditrao Khotkar v. Kailash Kushanrao (2020)."
+    },
+    IT_ACT_66C: {
+        title: "IT Act 2000, Sec 66C — Identity Theft",
+        text:  "Fraudulent or dishonest use of electronic signature, password, or unique identification feature of any other person.",
+        consequence: "Imprisonment up to 3 years AND fine up to INR 1,00,000."
+    },
+    IT_ACT_66D: {
+        title: "IT Act 2000, Sec 66D — Cheating by Personation via Computer",
+        text:  "Whoever, by means of any communication device or computer resource cheats by personation. The plain-English deepfake clause.",
+        consequence: "Imprisonment up to 3 years AND fine up to INR 1,00,000. Cognizable, bailable."
+    },
+    IT_ACT_66E: {
+        title: "IT Act 2000, Sec 66E — Violation of Privacy",
+        text:  "Capturing, publishing or transmitting the image of a private area of any person without consent.",
+        consequence: "Imprisonment up to 3 years OR fine up to INR 2,00,000, or BOTH."
+    },
+    BNS_318: {
+        title: "Bharatiya Nyaya Sanhita 2023, Sec 318 — Cheating",
+        text:  "Whoever cheats and thereby dishonestly induces the person deceived to deliver any property — including via synthetic audio/video impersonation.",
+        consequence: "Imprisonment up to 7 years AND fine."
+    },
+    BNS_336: {
+        title: "BNS 2023, Sec 336 — Forgery",
+        text:  "Whoever makes any false electronic record (including a synthetic media artifact) intending to cause damage or injury.",
+        consequence: "Imprisonment up to 2 years OR fine OR BOTH. Forgery for cheating: up to 7 years."
+    },
+    BNS_356: {
+        title: "BNS 2023, Sec 356 — Defamation",
+        text:  "Whoever makes or publishes any imputation concerning any person — including via deepfake — intending to harm reputation.",
+        consequence: "Simple imprisonment up to 2 years OR fine OR BOTH; OR community service."
+    },
+    DMCA_512: {
+        title: "U.S. 17 USC § 512 — DMCA Notice & Takedown",
+        text:  "Online service providers must expeditiously remove infringing material upon receipt of a compliant notice.",
+        consequence: "Non-compliant platforms LOSE Sec 512 safe harbour — direct copyright liability up to USD 150,000 per work."
+    },
+    US_DEEPFAKES_ACT: {
+        title: "U.S. DEEPFAKES Accountability Act",
+        text:  "Mandatory disclosure of synthetic media; criminalises malicious deepfakes (electoral, financial, sexual).",
+        consequence: "Fines up to USD 150,000 per violation AND/OR up to 5 years imprisonment for malicious intent."
+    },
+    EU_AI_ACT_50: {
+        title: "EU AI Act 2026, Art. 50 — Transparency Obligations",
+        text:  "Providers and deployers of AI systems generating synthetic audio/video must disclose AI-generated nature.",
+        consequence: "Administrative fines up to EUR 15,000,000 OR 3% of total worldwide annual turnover, whichever is higher."
+    },
+    EU_AI_ACT_52: {
+        title: "EU AI Act 2026, Art. 52 — Deepfake Disclosure",
+        text:  "Deployers of AI systems generating deepfake content must disclose that the content has been artificially generated.",
+        consequence: "Same Art. 50 penalty regime — up to 3% of global turnover."
+    },
+    GDPR_17: {
+        title: "EU GDPR Art. 17 — Right to Erasure",
+        text:  "Data subjects have the right to obtain erasure of personal data — including from synthetic media training sets.",
+        consequence: "Fines up to EUR 20,000,000 OR 4% of total worldwide annual turnover, whichever is higher."
+    }
+};
+
+const STATUTE_ORDER_MANIPULATED = [
+    "EVIDENCE_65B", "IT_ACT_66D", "IT_ACT_66C", "IT_ACT_66E",
+    "BNS_318", "BNS_336", "BNS_356",
+    "US_DEEPFAKES_ACT", "EU_AI_ACT_52", "EU_AI_ACT_50", "DMCA_512", "GDPR_17"
+];
+const STATUTE_ORDER_AUTHENTIC = ["EVIDENCE_65B", "EU_AI_ACT_50", "GDPR_17"];
+
+function clamp01(value, fallback = 0) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(0, Math.min(1, n));
+}
+
+function pageSafeText(value, fallback = "-") {
+    return String(value ?? fallback).replace(/\s+/g, " ").trim() || fallback;
+}
+
+/* ------------- 3. Sample forensic data (mirrors backend preview) -------------
+   These are the canned demo payloads. They are used when the page is
+   visited directly with no live audit in sessionStorage. When the user
+   arrives from index.html after running an analyze, we override these
+   with their real audit data — see ingestLiveAudit() below.
+*/
+const SAMPLE_AUTHENTIC = {
+    verdict: "AUTHENTIC",
+    confidence: 0.91,
+    propagation: "Internal authentication audit",
+    summary: "All three positive-provenance markers cleared. PRNU is coherent across 312 frames, indicating a single CMOS sensor. rPPG cardiac signal is steady at 1.2 Hz with amplitude 0.12. Specular reflections on the eye glints triangulate to a single light source within 0.4 degrees. The asset is eligible for the Proof-of-Truth Registry.",
+    matrix: {
+        prnu:  { score: 0.93, finding: "PRNU coherent across 312 frames. Single-sensor signature confirmed.",            verdict: "PASS" },
+        rppg:  { score: 0.88, finding: "rPPG signal present at 1.2 Hz, amplitude 0.12 — live human skin.",                verdict: "PASS" },
+        photo: { score: 0.90, finding: "Specular reflections converge to a single light source within 0.4 degrees.",     verdict: "PASS" }
+    }
+};
+const SAMPLE_MANIPULATED = {
+    verdict: "MANIPULATED",
+    confidence: 0.94,
+    propagation: "X (Twitter) coordinated bot-farm, 450+ accounts",
+    summary: "Asset exhibits Wav2Lip-class pixel-tearing along the lower jaw. PRNU sensor noise is incoherent across frames — a signature of GAN frame insertion. rPPG cardiac signal is absent in the regions of interest. Photometric reflections on the eye glints diverge by 12 degrees, inconsistent with a single light source. All three positive-provenance markers fail. Verdict: MANIPULATED.",
+    matrix: {
+        prnu:  { score: 0.18, finding: "PRNU drift across frames 41–127. Inconsistent with single CMOS source.",         verdict: "FAIL" },
+        rppg:  { score: 0.22, finding: "rPPG amplitude < 0.04 — no detectable cardiac fluctuation.",                      verdict: "FAIL" },
+        photo: { score: 0.31, finding: "Specular reflections diverge by 12 degrees between L/R eye glints.",              verdict: "FAIL" }
+    }
+};
+
+/* ------------- 3b. Live-audit ingest from sessionStorage -------------
+   Populated by index.html when the user runs Execute Heuristic Scan.
+   Shape:
+   {
+     edgeHash, auditId, signature,    // identity
+     verdict, confidence, summary,     // top-level
+     propagation,                       // optional
+     matrix: { prnu, rppg, photo }      // each {score, finding, verdict}
+   }
+*/
+let LIVE_AUDIT = null;
+function ingestLiveAudit() {
+    try {
+        const raw = sessionStorage.getItem("credence_live_audit")
+            || localStorage.getItem("credence_live_audit");
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        // Sanity-check the shape — bail to canned data if it's malformed
+        // rather than render a broken PDF.
+        if (!obj || !obj.matrix || !obj.matrix.prnu || !obj.matrix.rppg || !obj.matrix.photo) {
+            console.warn("[audit-preview] Live payload malformed, falling back to sample.");
+            return null;
+        }
+        return obj;
+    } catch (e) {
+        console.warn("[audit-preview] Could not parse live payload:", e);
+        return null;
+    }
+}
+LIVE_AUDIT = ingestLiveAudit();
+
+/* ------------- 4. PDF builder ------------- */
+const M = 14; // page margin (mm)
+const PAGE_W = 210, PAGE_H = 297;
+
+async function buildPdf(verdict) {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "mm", format: "a4" });
+    const isManip = verdict === "MANIPULATED";
+
+    // Prefer the LIVE audit (from index.html → sessionStorage) so the
+    // user sees a document built from their actual asset, hash, and
+    // forensic scores. Fall back to the canned sample only when the
+    // page is visited cold.
+    const useLive = LIVE_AUDIT && (LIVE_AUDIT.verdict || "").toUpperCase() ===
+                    (isManip ? "MANIPULATED" : "AUTHENTIC");
+    const data = useLive ? LIVE_AUDIT : (isManip ? SAMPLE_MANIPULATED : SAMPLE_AUTHENTIC);
+    const theme = isManip ? [185, 28, 28] : [16, 185, 129];
+
+    const auditId  = (useLive && LIVE_AUDIT.auditId)  || newAuditId();
+    const edgeHash = (useLive && LIVE_AUDIT.edgeHash) ||
+                     ("CRED-EDGE-SHA256-" + (isManip ? "deadbeef".repeat(8) : "cafef00d".repeat(8)));
+    const ts       = (useLive && LIVE_AUDIT.issuedAt)
+        ? new Date(LIVE_AUDIT.issuedAt).toISOString().replace("T", " ").replace(/\..+/, "") + " UTC"
+        : new Date().toISOString().replace("T", " ").replace(/\..+/, "") + " UTC";
+    // If the backend already issued an AES-128 signature, USE it (verbatim,
+    // for chain-of-custody continuity). Otherwise compute one locally.
+    const sig      = (useLive && LIVE_AUDIT.signature) ||
+                     await aes128Signature([edgeHash, auditId, ts]);
+    const sessionId = (useLive && LIVE_AUDIT.sessionId) || "preview-session-0000";
+    data.confidence = clamp01(data.confidence, isManip ? 0.94 : 0.91);
+    const TOTAL    = 7;
+
+    /* ---------- shared chrome (border, top bar, watermark, headers/footers) ---------- */
+    function drawChrome(pageNum) {
+        // Outer border
+        pdf.setDrawColor(...theme);
+        pdf.setLineWidth(0.6);
+        pdf.rect(5, 5, 200, 287);
+        // Top accent bar
+        pdf.setFillColor(...theme);
+        pdf.rect(5, 5, 200, 1.2, "F");
+
+        // Diagonal watermark
+        const wm = isManip
+            ? "MANIPULATED  ::  SEV-1 CRITICAL"
+            : "PROOF OF TRUTH REGISTRY  ::  CREDENCE";
+        const tint = isManip
+            ? [255, 220, 220]
+            : [220, 250, 235];
+        pdf.setTextColor(...tint);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(50);
+        pdf.text(wm, 20, 168, { angle: 35 });
+
+        // Running header (skip cover)
+        if (pageNum > 1) {
+            pdf.setTextColor(...theme);
+            pdf.setFont("courier", "bold");
+            pdf.setFontSize(8);
+            pdf.text("CREDENCE :: BUREAU OF DIGITAL TRUTH", M, 12);
+            pdf.text(`Audit ${auditId.slice(0, 13)} :: Page ${pageNum} of ${TOTAL}`,
+                     PAGE_W - M, 12, { align: "right" });
+        }
+
+        // Footer with AES-128 signature + page-of-N
+        pdf.setTextColor(150, 150, 150);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(7);
+        pdf.text(`AES-128 Sig: ${sig}`, M, PAGE_H - 8);
+        pdf.text(`Page ${Math.min(pageNum, TOTAL)} of ${TOTAL}  ::  UN SDG 16`,
+                 PAGE_W - M, PAGE_H - 8, { align: "right" });
+        pdf.setTextColor(0, 0, 0);
+    }
+
+    function fixedPage(n) {
+        const actual = pdf.getCurrentPageInfo().pageNumber;
+        drawChrome(Math.min(n, actual, TOTAL));
+        return 22;
+    }
+
+    function writeLimited(text, x, y0, width, lineHeight, maxLines, opts = {}) {
+        const lines = pdf.splitTextToSize(pageSafeText(text), width);
+        const out = lines.slice(0, maxLines);
+        if (lines.length > maxLines && out.length) {
+            out[out.length - 1] = out[out.length - 1].replace(/[.\s]*$/, "") + "...";
+        }
+        pdf.text(out, x, y0, opts);
+        return y0 + out.length * lineHeight;
+    }
+
+    /* ============== PAGE 1 — COVER ============== */
+    drawChrome(1);
+    let y = 38;
+    pdf.setTextColor(...theme);
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(11);
+    pdf.text("BUREAU OF DIGITAL TRUTH", PAGE_W / 2, y, { align: "center" });
+    y += 6;
+    pdf.setTextColor(110, 110, 110);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(9);
+    pdf.text("Forensic Authority · Credence AuraGuard", PAGE_W / 2, y, { align: "center" });
+    y += 22;
+
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(36);
+    pdf.text("Forensic Audit", PAGE_W / 2, y, { align: "center" });
+    y += 14;
+    pdf.setFont("times", "italic");
+    pdf.setFontSize(22);
+    pdf.setTextColor(...theme);
+    pdf.text("Certificate of Media Integrity", PAGE_W / 2, y, { align: "center" });
+    y += 18;
+
+    // Verdict banner
+    const verdictLabel = isManip
+        ? "MANIPULATED — SEV-1 CRITICAL"
+        : "AUTHENTIC — VERIFIED PROOF-OF-TRUTH";
+    pdf.setFillColor(...(isManip ? [254, 226, 226] : [209, 250, 229]));
+    pdf.setDrawColor(...theme);
+    pdf.rect(15, y, 180, 22, "FD");
+    pdf.setTextColor(...theme);
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(14);
+    pdf.text(`VERDICT :: ${verdictLabel}`, PAGE_W / 2, y + 11, { align: "center" });
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(9);
+    pdf.setTextColor(70, 70, 70);
+    pdf.text(`Confidence: ${data.confidence.toFixed(2)}`, PAGE_W / 2, y + 17, { align: "center" });
+    y += 30;
+
+    // Asset identity card
+    const rows = [
+        ["AUDIT ID",            auditId],
+        ["EVIDENCE HASH",       edgeHash],
+        ["AES-128 SIGNATURE",   sig],
+        ["ISSUED",              ts],
+        ["SESSION",             sessionId],
+        ["REGISTRY",            "PROOF-OF-TRUTH ACTIVE"]
+    ];
+    pdf.setFontSize(9);
+    rows.forEach(([k, v], i) => {
+        pdf.setFillColor(248, 250, 252);
+        pdf.rect(M, y, 180, 7, "F");
+        pdf.setTextColor(110, 110, 110);
+        pdf.setFont("courier", "bold");
+        pdf.text(k, M + 2, y + 4.7);
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "normal");
+        pdf.text(String(v).slice(0, 64), M + 50, y + 4.7);
+        y += 7;
+    });
+    y += 6;
+
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.setTextColor(140, 140, 140);
+    pdf.text(pdf.splitTextToSize(
+        "This audit is issued by an automated digital notary. The asset has been hashed at the edge, sealed with a 128-bit non-repudiation MAC, and processed through PRNU sensor-noise, rPPG biometric-pulse, and photometric-consistency analysis. This document complies with Section 65B of the Indian Evidence Act, 1872 (read with Section 63 of the Bharatiya Sakshya Adhiniyam, 2023), Article 50/52 of the EU AI Act 2026, and the U.S. DEEPFAKES Accountability Act.",
+        180), M, y);
+
+    /* ============== PAGE 2 — EXECUTIVE SUMMARY ============== */
+    pdf.addPage(); drawChrome(2);
+    y = 22;
+    pdf.setTextColor(...theme);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[I]  Executive Summary", M, y);
+    y += 8;
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(9);
+    y = writeLimited(data.summary, M, y, 180, 4.2, 8) + 4;
+
+    // Triage box
+    pdf.setFillColor(...(isManip ? [254, 242, 242] : [236, 253, 245]));
+    pdf.setDrawColor(...theme);
+    const triageH = 32;
+    pdf.rect(M, y, 180, triageH, "FD");
+    pdf.setTextColor(...theme);
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(10);
+    pdf.text("THREAT TRIAGE", PAGE_W / 2, y + 6, { align: "center" });
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(9);
+    const triageLines = isManip
+        ? [
+            "  Severity     : SEV-1 (Critical) — immediate takedown recommended.",
+            `  Vector       : ${data.propagation}`,
+            "  Action       : Automated DMCA + cease-and-desist payloads attached.",
+            "  Window       : Submit takedown within 60 minutes for safe-harbour."
+        ]
+        : [
+            "  Severity     : SAFE — asset cleared.",
+            "  Vector       : Internal authentication audit.",
+            "  Action       : Asset eligible for Proof-of-Truth Registry watermarking.",
+            "  Window       : §65B certificate valid for court submission immediately."
+        ];
+    triageLines.forEach((line, i) => pdf.text(line, M + 2, y + 12 + i * 5));
+    y += triageH + 6;
+
+    // Confidence bar
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(9);
+    pdf.setTextColor(0, 0, 0);
+    pdf.text("OVERALL CONFIDENCE", M, y + 4);
+    pdf.setFillColor(235, 235, 240);
+    pdf.rect(M + 60, y + 1.5, 110, 4, "F");
+    pdf.setFillColor(...theme);
+    pdf.rect(M + 60, y + 1.5, 110 * data.confidence, 4, "F");
+    pdf.setTextColor(...theme);
+    pdf.text(`${(data.confidence * 100).toFixed(1)}%`, PAGE_W - M, y + 4, { align: "right" });
+    y += 10;
+
+    // Emergency Takedown box (SEV-1 only)
+    if (isManip) {
+        pdf.setTextColor(...theme);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(11);
+        pdf.text("EMERGENCY TAKEDOWN PAYLOAD :: FILING-READY", M, y); y += 6;
+        pdf.setTextColor(70, 70, 70);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(8);
+        pdf.text(pdf.splitTextToSize(
+            "This block is reproduced verbatim for direct submission to platform abuse endpoints. The signature reproduced at the foot of every page anchors this notice.",
+            180), M, y);
+        y += 8;
+
+        pdf.setFillColor(254, 242, 242);
+        pdf.setDrawColor(...theme);
+        const tkH = 78;
+        pdf.rect(M, y, 180, tkH, "FD");
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(8);
+        const takedown = [
+            "DMCA TAKEDOWN NOTICE  ::  17 USC §512(c)(3)  +  Cease & Desist",
+            "----------------------------------------------------------------",
+            `To:       Platform Trust & Safety / Designated Agent`,
+            `Re:       SEV-1 Synthetic Media Asset ${edgeHash.slice(0, 32)}...`,
+            `Date:     ${ts}`,
+            "",
+            "1. Identification of asset:",
+            `   Cryptographic hash: ${edgeHash.slice(0, 50)}...`,
+            `   Audit identifier:   ${auditId}`,
+            `   AES-128 signature:  ${sig}`,
+            "",
+            "2. Statutory basis:",
+            "   - IT Act 2000 §66D (Cheating by personation via computer)",
+            "   - IT Act 2000 §66E (Privacy violation)",
+            "   - BNS 2023 §318 (Cheating)  /  §336 (Forgery)  /  §356 (Defamation)",
+            "   - U.S. DEEPFAKES Accountability Act",
+            "   - EU AI Act 2026, Art. 52 (Deepfake disclosure failure)",
+            "   - Indian Evidence Act §65B (Admissibility of this exhibit)",
+            "",
+            "3. Demand: Immediate removal across all mirrors.",
+            "",
+            "Signed under penalty of perjury — Credence Auto-Notary"
+        ];
+        takedown.forEach((line, i) => pdf.text(line, M + 3, y + 4 + i * 3.4));
+    }
+
+    /* ============== PAGE 3 — FORENSIC JUSTIFICATION ============== */
+    pdf.addPage(); drawChrome(3);
+    y = 22;
+    pdf.setTextColor(...theme);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[II]  Forensic Justification", M, y); y += 8;
+    pdf.setTextColor(70, 70, 70);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.text(pdf.splitTextToSize(
+        "Three converging biometric and physical-camera markers are evaluated. An asset must clear all three to be certified AUTHENTIC under the Credence Positive-Provenance regime.",
+        180), M, y);
+    y += 12;
+
+    function scoreBlock(title, defText, m) {
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(11);
+        pdf.text(title, M, y); y += 5;
+        pdf.setTextColor(110, 110, 110);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(8);
+        const wrapped = pdf.splitTextToSize(defText, 180);
+        pdf.text(wrapped, M, y); y += wrapped.length * 3.6 + 1;
+
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(9);
+        pdf.text(title.split(" — ")[0] + " Score", M, y + 4);
+        pdf.setFillColor(235, 235, 240);
+        pdf.rect(M + 60, y + 1.5, 100, 4, "F");
+        const fill = m.verdict === "PASS" ? [16, 185, 129] : [185, 28, 28];
+        pdf.setFillColor(...fill);
+        pdf.rect(M + 60, y + 1.5, 100 * m.score, 4, "F");
+        pdf.setTextColor(...fill);
+        pdf.text(`${m.score.toFixed(2)}  ${m.verdict}`, M + 165, y + 4);
+        y += 6;
+        pdf.setTextColor(70, 70, 70);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(8);
+        pdf.text(pdf.splitTextToSize("     " + m.finding, 180), M, y);
+        y += 6;
+    }
+
+    scoreBlock("PRNU — Photo Response Non-Uniformity",
+        "CMOS sensors leave a unique noise pattern. A genuine capture will show a single coherent PRNU signature consistent across frames; GAN-generated frames lack any sensor noise or import an inconsistent one.",
+        data.matrix.prnu);
+    scoreBlock("rPPG — Remote Photoplethysmography",
+        "Live skin reflects light at a rhythm matching cardiac pulse (~0.7-3 Hz). Synthetic faces fail to reproduce this micro-fluctuation, especially under light-source motion.",
+        data.matrix.rppg);
+    scoreBlock("Photometric Consistency",
+        "Specular reflections (eye glints, skin highlights) must triangulate to a single coherent light source. GAN-based composition typically produces drifting or duplicated specular angles.",
+        data.matrix.photo);
+
+    /* ============== PAGE 4 — STATUTORY VIOLATION MATRIX ============== */
+    pdf.addPage(); drawChrome(4);
+    y = 22;
+    pdf.setTextColor(...theme);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[III]  Statutory Violation Matrix", M, y); y += 8;
+    pdf.setTextColor(70, 70, 70);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.text(pdf.splitTextToSize(
+        "The findings above engage the following provisions of Indian, U.S. and European law. Each citation reproduces the operative text and the explicit statutory consequence for offenders.",
+        180), M, y);
+    y += 8;
+
+    const statuteKeys = isManip ? STATUTE_ORDER_MANIPULATED : STATUTE_ORDER_AUTHENTIC;
+    const statutes = statuteKeys.map(k => ({ key: k, ...LEGAL_KB[k] })).filter(Boolean);
+    const rowH = isManip ? 18 : 30;
+    statutes.forEach((s, i) => {
+        if (y + rowH > 266) return;
+        pdf.setDrawColor(225, 225, 232);
+        pdf.setFillColor(i % 2 ? 252 : 248, 250, 252);
+        pdf.rect(M, y - 2, 180, rowH, "FD");
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(isManip ? 7.2 : 8.5);
+        pdf.text(`${i + 1}. ${s.title}`, M + 2, y + 2);
+
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(isManip ? 6.6 : 7.6);
+        const textLines = pdf.splitTextToSize("Text: " + s.text, 172).slice(0, isManip ? 1 : 2);
+        pdf.text(textLines, M + 4, y + 6);
+
+        pdf.setTextColor(150, 28, 28);
+        const conLines = pdf.splitTextToSize("Consequence: " + s.consequence, 172).slice(0, isManip ? 1 : 2);
+        pdf.text(conLines, M + 4, y + (isManip ? 10 : 14));
+        y += rowH;
+    });
+
+    /* ============== PAGE 5 — §65B CERTIFICATE ============== */
+    pdf.addPage(); drawChrome(5);
+    y = 22;
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[IV]  Section 65B Certificate", PAGE_W / 2, y, { align: "center" }); y += 8;
+    pdf.setTextColor(80, 80, 80);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(9.5);
+    pdf.text("Indian Evidence Act 1872 :: Bharatiya Sakshya Adhiniyam 2023, Sec 63",
+             PAGE_W / 2, y, { align: "center" }); y += 8;
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(10);
+    const certLines = pdf.splitTextToSize(
+        "I, the Credence AuraGuard Core (Auto-Notary v6.0.0), do hereby certify that:\n\n"
+        + `(a)  The digital asset bearing cryptographic hash ${edgeHash.slice(0, 50)}... was processed by the Credence forensic pipeline on ${ts}.\n\n`
+        + "(b)  The output reproduced in this audit is a true and faithful reproduction of the said electronic record, generated in the ordinary course of operations from a computer system regularly used for the storage and processing of digital media.\n\n"
+        + "(c)  The said computer system was operating properly throughout the material part of the period during which the electronic record was produced; the relevant information was regularly fed into the system; and there is no reason to believe that the accuracy of the contents has been affected by improper functioning of the system.\n\n"
+        + "(d)  The integrity of the asset is non-repudiably anchored by the Credence AES-128 cryptographic signature reproduced below, derived from a 128-bit MAC over the asset hash, audit identifier, and issuance timestamp.\n\n"
+        + "(e)  This certificate is given to the best of my knowledge and belief, and is intended for use as evidence under Section 65B of the Indian Evidence Act, 1872, and Section 63 of the Bharatiya Sakshya Adhiniyam, 2023. The audit additionally satisfies disclosure obligations under Articles 50 and 52 of the EU AI Act 2026 and Section 1 of the U.S. DEEPFAKES Accountability Act.",
+        180);
+    pdf.text(certLines, M, y);
+    y += certLines.length * 5 + 6;
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(10);
+    pdf.text(`Audit Identifier   : ${auditId}`, M, y); y += 6;
+    pdf.text(`Asset Hash         : ${edgeHash}`, M, y); y += 6;
+    pdf.text(`AES-128 Signature  : ${sig}`,      M, y); y += 6;
+    pdf.text(`Issuance Timestamp : ${ts}`,        M, y); y += 14;
+    pdf.setDrawColor(120, 120, 120);
+    pdf.line(M + 5, y, M + 75, y);
+    pdf.line(M + 105, y, M + 175, y);
+    pdf.setTextColor(120, 120, 120);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.text("Digital Notary :: Credence AuraGuard", M + 5, y + 4);
+    pdf.text("Asset Custodian", M + 105, y + 4);
+
+    /* ============== PAGE 6 — METHODOLOGY APPENDIX ============== */
+    pdf.addPage(); drawChrome(6);
+    y = 22;
+    pdf.setTextColor(...theme);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[V]  Methodology Appendix", M, y); y += 8;
+    pdf.setTextColor(70, 70, 70);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.text(pdf.splitTextToSize(
+        "This appendix explains, in plain language and with peer-reviewed citations, the forensic markers on which the verdict rests. It is included so that triers of fact may follow the science.",
+        180), M, y);
+    y += 9;
+
+    const methodology = [
+        ["PRNU — Photo Response Non-Uniformity",
+         "Every CMOS sensor leaves a unique multiplicative noise pattern caused by minute variations in pixel sensitivity during fabrication. This pattern is present in every photograph the sensor produces and is stable for the life of the device. When a single coherent PRNU signature appears across all frames, a real camera produced the asset. Synthetic / GAN frames either lack any PRNU or carry an incoherent one. Reference: Lukas, Fridrich & Goljan, 'Digital Camera Identification from Sensor Pattern Noise,' IEEE TIFS 2006."],
+        ["rPPG — Remote Photoplethysmography",
+         "Live human skin reflects ambient light at a rhythm matching cardiac pulse — tiny micro-fluctuations in skin colour at roughly 0.7–3.0 Hz. Off-the-shelf deepfakes do not reproduce this signal because GAN training corpora do not carry temporally-coherent pulse information. Detection of a steady rPPG signal is therefore a positive marker of live human capture. Reference: Verkruysse, Svaasand & Nelson, 'Remote plethysmographic imaging using ambient light,' Optics Express 2008."],
+        ["Photometric Consistency",
+         "When a real face is lit by a single light source, all specular highlights — eye glints, brow ridge, nose tip — triangulate back to that one source. GAN compositors stitch features from different training images and frequently violate this constraint, producing eye glints that disagree on the inferred light direction by several degrees. Reference: Hany Farid, 'Photo Forensics,' MIT Press 2016."],
+        ["AES-128 Cryptographic Signature",
+         "The 32-character hex string in the page footer is a 128-bit MAC computed via HMAC-SHA256 over (asset_hash || audit_id || timestamp), truncated to 16 bytes per RFC 4868. Any post-hoc tampering with the audit invalidates this signature, providing the non-repudiation guarantee required for evidence chain of custody."],
+        ["Section 65B Certification",
+         "Under §65B of the Indian Evidence Act 1872 (read with §63 of the Bharatiya Sakshya Adhiniyam, 2023), an electronic record is admissible only if accompanied by a certificate identifying it, asserting that the producing system was operating properly, and signed by a person occupying a responsible official position. Page IV of this audit is that certificate. See Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473 and Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1."]
+    ];
+    methodology.forEach(([title, body]) => {
+        if (y > 252) return;
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(10);
+        pdf.text(title, M, y); y += 5;
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(8.2);
+        const wrapped = pdf.splitTextToSize(body, 180).slice(0, 5);
+        if (pdf.splitTextToSize(body, 180).length > 5) {
+            wrapped[wrapped.length - 1] = wrapped[wrapped.length - 1].replace(/[.\s]*$/, "") + "...";
+        }
+        pdf.text(wrapped, M, y);
+        y += wrapped.length * 3.8 + 3;
+    });
+
+    /* ============== PAGE 7 — STATUTORY ANNEXURE ============== */
+    pdf.addPage(); drawChrome(7);
+    y = 22;
+    pdf.setTextColor(...theme);
+    pdf.setFont("times", "bold");
+    pdf.setFontSize(22);
+    pdf.text("[VI]  Statutory Annexure", M, y); y += 8;
+    pdf.setTextColor(70, 70, 70);
+    pdf.setFont("courier", "normal");
+    pdf.setFontSize(8);
+    pdf.text(pdf.splitTextToSize(
+        "Full operative text and explicit consequences for every statute engaged by the findings above. Reproduced verbatim for use as exhibit material.",
+        180), M, y);
+    y += 8;
+    const annexure = Object.values(LEGAL_KB);
+    annexure.forEach((s, i) => {
+        if (y > 260) return;
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont("courier", "bold");
+        pdf.setFontSize(7.2);
+        const titleW = pdf.splitTextToSize(`${i + 1}. ${s.title}`, 180).slice(0, 1);
+        pdf.text(titleW, M, y); y += 3.8;
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFont("courier", "normal");
+        pdf.setFontSize(6.6);
+        const tx = pdf.splitTextToSize("Text: " + s.text, 175).slice(0, 1);
+        pdf.text(tx, M + 4, y); y += 3.5;
+        pdf.setTextColor(150, 28, 28);
+        const cs = pdf.splitTextToSize("Consequence: " + s.consequence, 175).slice(0, 1);
+        pdf.text(cs, M + 4, y); y += 5.2;
+    });
+
+    while (pdf.getNumberOfPages() > TOTAL) {
+        pdf.deletePage(pdf.getNumberOfPages());
+    }
+
+    return { pdf, auditId, sig, ts };
+}
+
+/* ------------- 5. Render & wire UI ------------- */
+// Pick initial verdict from URL or live payload; default authentic.
+function initialVerdict() {
+    const params = new URLSearchParams(location.search);
+    const v = (params.get("verdict") || "").toUpperCase();
+    if (v === "MANIPULATED" || v === "AUTHENTIC") return v;
+    if (LIVE_AUDIT && (LIVE_AUDIT.verdict || "").toUpperCase() === "MANIPULATED") return "MANIPULATED";
+    if (LIVE_AUDIT && (LIVE_AUDIT.verdict || "").toUpperCase() === "AUTHENTIC")   return "AUTHENTIC";
+    return "AUTHENTIC";
+}
+let currentVerdict = initialVerdict();
+let currentBlobUrl = null;
+
+async function render() {
+    const { pdf, auditId, sig, ts } = await buildPdf(currentVerdict);
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+    const blob = pdf.output("blob");
+    currentBlobUrl = URL.createObjectURL(blob);
+    document.getElementById("pdfFrame").src = currentBlobUrl + "#zoom=85";
+    document.getElementById("metaAudit").textContent = auditId;
+    document.getElementById("metaSig").textContent   = sig;
+    document.getElementById("metaTime").textContent  = ts;
+    window.__lastPdf = pdf;
+    window.__lastAudit = auditId;
+}
+
+function setVerdict(v) {
+    currentVerdict = v;
+    document.getElementById("btnAuth").dataset.state  = v === "AUTHENTIC"   ? "on" : "off";
+    document.getElementById("btnManip").dataset.state = v === "MANIPULATED" ? "on" : "off";
+    render();
+}
+
+document.getElementById("btnAuth").addEventListener("click",  () => setVerdict("AUTHENTIC"));
+document.getElementById("btnManip").addEventListener("click", () => setVerdict("MANIPULATED"));
+document.getElementById("rebuildBtn").addEventListener("click", render);
+document.getElementById("downloadBtn").addEventListener("click", () => {
+    if (!window.__lastPdf) return;
+    window.__lastPdf.save(`Credence_Audit_${window.__lastAudit}.pdf`);
+});
+
+// Show the right banner so the user knows whether they're looking at
+// their own analyze run or canned demo data.
+(function showBanner() {
+    if (LIVE_AUDIT) {
+        document.getElementById("liveBanner").classList.remove("hidden");
+    } else {
+        document.getElementById("demoBanner").classList.remove("hidden");
+    }
+})();
+
+// Sync the toggle visual state with the verdict resolved from URL/live data
+// before the first render — keeps the UI honest when a live audit arrives.
+setVerdict(currentVerdict);
+</script>
+</body>
+</html>

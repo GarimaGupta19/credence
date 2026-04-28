@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | 404 — Asset Not Found</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+        @keyframes flicker { 0%,100%{opacity:1} 45%{opacity:.4} 50%{opacity:1} 55%{opacity:.7} }
+        .flicker { animation: flicker 4s ease-in-out infinite; }
+        @keyframes glitch { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-2px,1px); } 40% { transform: translate(2px,-1px); } 60% { transform: translate(-1px,-2px); } 80% { transform: translate(1px,2px); } }
+        .glitch { animation: glitch 1.6s steps(2,end) infinite; }
+    </style>
+</head>
+<body class="bg-[#030303] text-gray-100 font-sans antialiased bg-grid min-h-screen flex flex-col">
+
+<nav class="absolute top-0 w-full z-10 px-6 py-5 flex items-center justify-between border-b border-emerald-500/10 backdrop-blur-md">
+    <div class="flex items-center gap-3">
+        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+        <span class="text-xs font-mono uppercase tracking-[0.4em] text-white">Credence.</span>
+    </div>
+    <a href="index.html" class="text-xs font-mono uppercase tracking-widest text-gray-400 hover:text-emerald-400 transition-colors">← Return to Core</a>
+</nav>
+
+<main class="flex-grow flex items-center justify-center px-6 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(16,185,129,0.12)_0%,_transparent_60%)] pointer-events-none"></div>
+
+    <div class="relative z-10 text-center max-w-2xl">
+        <p class="text-emerald-400 font-mono text-xs tracking-[0.5em] uppercase mb-6 flicker">Cryptographic Lookup Failed</p>
+        <h1 class="text-[20vw] md:text-[12rem] font-black tracking-tighter text-white leading-none glitch">404</h1>
+        <p class="text-2xl text-white font-light mt-4 mb-2">Asset not found in the registry.</p>
+        <p class="text-sm text-gray-400 font-light max-w-lg mx-auto leading-relaxed">
+            The resource you requested has no entry in the Proof-of-Truth ledger. It may have been moved, redacted, or never registered.
+        </p>
+
+        <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto text-[10px] font-mono uppercase tracking-widest">
+            <a href="index.html"     class="bg-black/60 border border-white/10 hover:border-emerald-500 text-gray-300 hover:text-emerald-400 px-4 py-3 rounded-lg transition-all">AuraGuard Core</a>
+            <a href="registry.html"  class="bg-black/60 border border-white/10 hover:border-emerald-500 text-gray-300 hover:text-emerald-400 px-4 py-3 rounded-lg transition-all">Registry</a>
+            <a href="legal.html"     class="bg-black/60 border border-white/10 hover:border-indigo-500 text-gray-300 hover:text-indigo-400 px-4 py-3 rounded-lg transition-all">Legal KB</a>
+            <a href="impact.html"    class="bg-black/60 border border-white/10 hover:border-emerald-500 text-gray-300 hover:text-emerald-400 px-4 py-3 rounded-lg transition-all">SDG 16</a>
+        </div>
+
+        <p class="text-[10px] font-mono text-gray-600 mt-12 tracking-widest uppercase">REQUEST ID: 404-NULL :: CHAIN OF CUSTODY UNBROKEN</p>
+    </div>
+</main>
+
+<footer class="border-t border-emerald-900/30 py-5 text-center text-[10px] font-mono uppercase tracking-widest text-gray-600 bg-black">
+    Credence :: Bureau of Digital Truth :: SDG 16 Compliant
+</footer>
+
+</body>
+</html>

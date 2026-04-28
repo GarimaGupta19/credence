@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | Legal Knowledge Base</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 4px; }
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+        .statute-card {
+            transition: all .3s ease;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(99,102,241,0.15);
+        }
+        .statute-card:hover {
+            border-color: rgba(99,102,241,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.15);
+        }
+        .pill { display:inline-block; font-family: ui-monospace, monospace; font-size: 9px; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.15em; text-transform: uppercase; }
+        .pill-india { background: rgba(245,158,11,0.1); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+        .pill-us    { background: rgba(59,130,246,0.1); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .pill-eu    { background: rgba(168,85,247,0.1); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+        .pill-un    { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    </style>
+</head>
+<body class="bg-[#030303] text-gray-100 font-sans antialiased bg-grid overflow-x-hidden selection:bg-indigo-500 selection:text-black">
+
+<nav class="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 text-sm font-mono text-gray-400 hover:text-white transition-colors">← Return to Core</a>
+        <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
+            <span class="text-xs font-mono tracking-widest text-indigo-300 uppercase">Legal Knowledge Base</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-xs font-mono text-gray-500 uppercase tracking-widest">
+            <a href="registry.html" class="hover:text-emerald-400 transition-colors">Registry</a>
+            <a href="takedown.html" class="hover:text-red-400 transition-colors">Takedown</a>
+            <a href="impact.html" class="hover:text-emerald-400 transition-colors">SDG 16</a>
+        </div>
+    </div>
+</nav>
+
+<main class="relative pt-28 pb-24 px-6 min-h-screen">
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[700px] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.18)_0%,_transparent_70%)] pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <header class="mb-12 border-b border-white/10 pb-8">
+            <p class="text-indigo-300 font-mono text-xs tracking-[0.4em] uppercase mb-3">Statutory Reference :: Defence-Grade</p>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Legal Knowledge Base</h1>
+            <p class="text-base text-gray-400 max-w-3xl font-light leading-relaxed">
+                Credence audits do not assert mere "AI scores". Every verdict is anchored to enforceable statutes across India, the United States, and the European Union — with explicit consequences attached to each violation and clear notes where a law applies only to a specific harm category.
+            </p>
+            <div class="flex gap-2 mt-6 flex-wrap">
+                <span class="pill pill-india">India</span>
+                <span class="pill pill-us">United States</span>
+                <span class="pill pill-eu">European Union</span>
+                <span class="pill pill-un">UN SDG 16</span>
+            </div>
+        </header>
+
+        <!-- ====== INDIA ====== -->
+        <section id="india" class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-india">India</span> Information Technology Act, 2000
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">India's principal cyber-statute. Synthetic media offences are prosecuted primarily under §66C, §66D, §66E and §67A.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="statute-card rounded-2xl p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-bold text-white">§66C — Identity Theft</h3>
+                        <span class="pill pill-india">Cognizable</span>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Fraudulent or dishonest use of an electronic signature, password, or any other unique identification feature of any other person — including biometric likeness reproduced via deepfake.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Imprisonment up to <span class="text-white font-bold">3 years</span> AND fine up to <span class="text-white font-bold">INR 1,00,000</span>.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-bold text-white">§66D — Cheating by Personation</h3>
+                        <span class="pill pill-india">Cognizable</span>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Whoever, by means of any communication device or computer resource, cheats by personating another person. The plain-English deepfake clause: a synthetic CFO bankruptcy clip falls squarely here.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Imprisonment up to <span class="text-white font-bold">3 years</span> AND fine up to <span class="text-white font-bold">INR 1,00,000</span>. Bailable.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-bold text-white">§66E — Violation of Privacy</h3>
+                        <span class="pill pill-india">Compoundable</span>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Capturing, publishing or transmitting the image of a private area of any person without consent. Synthetic non-consensual intimate imagery (deepfake porn) is prosecuted under this section read with §67A.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Imprisonment up to <span class="text-white font-bold">3 years</span> OR fine up to <span class="text-white font-bold">INR 2,00,000</span>, or <span class="text-white">both</span>.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-bold text-white">§67A — Sexually Explicit Synthetic Material</h3>
+                        <span class="pill pill-india">Non-bailable</span>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Publishing or transmitting in electronic form any material containing sexually explicit act or conduct — including AI-generated.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">First conviction: up to <span class="text-white font-bold">5 years</span> + fine up to <span class="text-white font-bold">INR 10,00,000</span>. Subsequent: up to <span class="text-white font-bold">7 years</span>.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== BNS ====== -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-india">India</span> Bharatiya Nyaya Sanhita, 2023
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">India's reformed criminal code (effective 1 July 2024). The successor to the IPC for general offences.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">§318 — Cheating</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Dishonestly inducing delivery of property or commission of harm — applied to deepfake-driven financial fraud.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">7 years</span> imprisonment + fine.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">§336 — Forgery</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Making any false electronic record. A synthetic news clip that purports to be authentic broadcast footage is a forged electronic record.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">2 years</span>; up to <span class="text-white font-bold">7 years</span> if for cheating.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">§356 — Defamation</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Publishing imputations intending to harm reputation. Deepfaked statements attributed to public figures are textbook digital defamation.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">2 years</span> simple imprisonment, fine, or community service.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== EVIDENCE ACT ====== -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-india">India</span> Indian Evidence Act, 1872 — §65B (and BSA, 2023)
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">The cornerstone of every Credence audit. Without a §65B certificate, electronic evidence is inadmissible in Indian courts.</p>
+
+            <article class="statute-card rounded-2xl p-8 bg-gradient-to-br from-amber-500/5 to-transparent border-amber-500/30">
+                <h3 class="text-xl font-bold text-white mb-3">§65B — Admissibility of Electronic Records</h3>
+                <p class="text-sm text-gray-300 leading-relaxed mb-4">Any information contained in an electronic record produced by a computer is admissible in any proceedings if accompanied by a §65B certificate that:
+                </p>
+                <ol class="text-sm text-gray-300 list-decimal pl-6 space-y-1 mb-4">
+                    <li>Identifies the electronic record and describes how it was produced;</li>
+                    <li>Asserts that the computer was operating properly during the period concerned;</li>
+                    <li>Is signed by a person occupying a responsible official position.</li>
+                </ol>
+                <div class="border-t border-amber-500/20 pt-4 mt-4">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-amber-300 mb-2">Consequence of Non-compliance</p>
+                    <p class="text-sm text-gray-200 leading-relaxed">
+                        Failure to produce a §65B certificate makes the electronic evidence <span class="text-white font-bold">inadmissible</span> — the case can collapse on this single procedural defect (Anvar P.V. v. P.K. Basheer, 2014 / Arjun Panditrao Khotkar, 2020). Every Credence PDF audit ships with a pre-signed §65B certificate.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ====== USA ====== -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-us">USA</span> United States — Federal Statutes
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">Synthetic media in the U.S. is governed by a layered patchwork: copyright (DMCA), identity fraud statutes, securities law, state election law, and the federal TAKE IT DOWN Act for non-consensual intimate imagery.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">17 USC §512 — DMCA Notice & Takedown</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Online service providers must "expeditiously" remove infringing material upon receipt of a compliant takedown notice — or lose their safe-harbor immunity.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-blue-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Statutory damages up to <span class="text-white font-bold">USD 150,000 per work</span> for willful infringement once safe-harbor falls.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">TAKE IT DOWN Act — Public Law 119-12</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Creates federal remedies for intentional disclosure of non-consensual intimate visual depictions, including AI-generated deepfake abuse, and requires covered platforms to maintain notice-and-removal processes.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-blue-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Criminal penalties for covered conduct and mandatory platform takedown workflows for valid notices. Not a general election or market deepfake statute.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">18 USC §1028 — Identity Fraud</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Knowingly produces or transfers an identification document or means of identification of another — biometric likeness included.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-blue-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">15 years</span> imprisonment + restitution.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">15 USC §78j(b) / SEC Rule 10b-5</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Securities-fraud anti-manipulation rule. A synthetic CEO statement engineered to move a stock is per-se 10b-5 manipulation.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-blue-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Fines up to <span class="text-white font-bold">USD 5M</span>, treble damages, and up to <span class="text-white font-bold">20 years</span> imprisonment.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== EU ====== -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-eu">EU</span> European Union — AI Act + GDPR
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">The EU runs the world's strictest disclosure regime. Penalties scale with global turnover — up to 7% in the worst tier.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">AI Act Art. 50</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Transparency: providers and deployers of AI systems generating synthetic audio/video must label outputs in a machine-readable manner.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-purple-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">EUR 15M</span> or <span class="text-white font-bold">3% of global turnover</span> — whichever is higher.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">AI Act Art. 50(4) — Deepfake Disclosure</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Specific obligation for deepfake content: deployers must disclose that the content has been artificially generated or manipulated, subject to limited exceptions for lawful authorised use.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-purple-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Member-state penalties must be effective, proportionate and dissuasive; transparency infringements can be capped at up to <span class="text-white font-bold">EUR 15M</span> or <span class="text-white font-bold">3% global turnover</span>.</p>
+                    </div>
+                </article>
+
+                <article class="statute-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-2">GDPR Art. 17 — Right to Erasure</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-4">Data subjects may demand erasure of personal data, including biometric features ingested by generative training pipelines.</p>
+                    <div class="border-t border-white/10 pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-purple-400 mb-1">Consequence</p>
+                        <p class="text-xs text-gray-300">Up to <span class="text-white font-bold">EUR 20M</span> or <span class="text-white font-bold">4% of global turnover</span> — whichever is higher.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== SDG ====== -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                <span class="pill pill-un">UN</span> Sustainable Development Goal 16
+            </h2>
+            <p class="text-sm text-gray-500 font-light mb-8">Peace, Justice, and Strong Institutions. Credence's mission anchor.</p>
+
+            <div class="bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/30 rounded-2xl p-8">
+                <p class="text-base text-gray-200 leading-relaxed mb-4">
+                    SDG 16 calls for "<span class="text-emerald-300">effective, accountable and transparent institutions at all levels</span>" (Target 16.6) and "<span class="text-emerald-300">public access to information</span>" (Target 16.10). Synthetic disinformation directly attacks both targets.
+                </p>
+                <p class="text-base text-gray-200 leading-relaxed">
+                    Credence operationalises SDG 16 by furnishing courts, election commissions, financial regulators and journalists with a mathematically defensible chain of custody for digital media. Every audit is timestamped, hashed, statute-cited, and §65B-certified — turning provenance from opinion into evidence.
+                </p>
+            </div>
+        </section>
+
+        <div class="text-center pt-8 border-t border-white/10">
+            <p class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-3">Need a takedown payload that cites these statutes?</p>
+            <a href="takedown.html" class="inline-block bg-indigo-500 text-white font-bold text-sm uppercase tracking-widest px-8 py-3 rounded-xl hover:bg-white hover:text-indigo-600 transition-all">
+                Open the Takedown Console →
+            </a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

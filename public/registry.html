@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence | Proof-of-Truth Registry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+        @keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)} 70%{box-shadow:0 0 0 10px rgba(16,185,129,0)} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
+        .pulse-ring { animation: pulse-ring 2s infinite; }
+        @keyframes slide-up { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .slide-up { animation: slide-up .4s cubic-bezier(.16,1,.3,1) forwards; }
+    </style>
+</head>
+<body class="bg-[#030303] text-gray-100 font-sans antialiased bg-grid overflow-x-hidden selection:bg-emerald-500 selection:text-black">
+
+<nav class="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-emerald-500/20">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 text-sm font-mono text-gray-400 hover:text-white transition-colors">
+            <span>←</span> Return to Core
+        </a>
+        <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-emerald-500 pulse-ring"></div>
+            <span class="text-xs font-mono tracking-widest text-emerald-400 uppercase">Proof-of-Truth Ledger</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-xs font-mono text-gray-500 uppercase tracking-widest">
+            <a href="legal.html" class="hover:text-emerald-400 transition-colors">Legal</a>
+            <a href="takedown.html" class="hover:text-emerald-400 transition-colors">Takedown</a>
+            <a href="impact.html" class="hover:text-emerald-400 transition-colors">SDG 16</a>
+        </div>
+    </div>
+</nav>
+
+<main class="relative pt-28 pb-24 px-6 min-h-screen">
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[700px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.18)_0%,_transparent_70%)] pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <header class="mb-12 border-b border-white/10 pb-8">
+            <p class="text-emerald-400 font-mono text-xs tracking-[0.4em] uppercase mb-3">The Commercial Moat</p>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Proof-of-Truth Registry</h1>
+            <p class="text-base text-gray-400 max-w-3xl font-light leading-relaxed">
+                A detection algorithm can be copied; a registry cannot. Newsrooms, political campaigns and PR firms upload their <span class="text-white">official, raw masters</span> to Credence first. We compute a SHA-256 cryptographic fingerprint and a perceptual hash, then issue a non-repudiable signature. Every viral derivative is then mathematically tested against its registered authentic source.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- ============== PUBLISHER REGISTRATION ============== -->
+            <section class="bg-black/70 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-8 shadow-[0_0_40px_rgba(16,185,129,0.08)]">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Register Authentic Asset</h2>
+                        <p class="text-[10px] font-mono text-emerald-400 tracking-widest uppercase mt-1">Phase I :: Truth Intake</p>
+                    </div>
+                    <span class="text-[9px] bg-emerald-900/30 border border-emerald-500/30 text-emerald-400 px-2 py-1 rounded font-mono uppercase tracking-widest">SHA-256 + pHash</span>
+                </div>
+
+                <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Publisher Identity</label>
+                <input id="publisherInput" type="text" placeholder="e.g. Reuters Global Newsroom"
+                       class="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-emerald-500 focus:outline-none mb-5" />
+
+                <label class="block text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-2">Master Asset</label>
+                <div class="relative border border-dashed border-gray-600 hover:border-emerald-400 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer transition-colors">
+                    <input id="registerFile" type="file" accept="video/*,image/*,audio/*" class="absolute inset-0 opacity-0 cursor-pointer"/>
+                    <svg class="w-8 h-8 text-emerald-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <p class="text-xs text-gray-300">Drag the unedited master here</p>
+                    <p id="regFileName" class="text-[10px] font-mono mt-2 text-gray-500">WAITING FOR PAYLOAD…</p>
+                </div>
+
+                <button id="registerBtn" class="w-full mt-5 bg-emerald-500 text-black font-bold text-sm uppercase tracking-widest py-3 rounded-xl hover:bg-white transition-all disabled:opacity-50">
+                    Issue Cryptographic Signature
+                </button>
+
+                <div id="regResult" class="hidden mt-5 p-4 bg-emerald-500/5 border border-emerald-500/30 rounded-xl text-xs font-mono text-emerald-300 break-all"></div>
+            </section>
+
+            <!-- ============== DERIVATIVE VERIFICATION ============== -->
+            <section class="bg-black/70 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-8 shadow-[0_0_40px_rgba(217,119,6,0.08)]">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Verify Suspect Derivative</h2>
+                        <p class="text-[10px] font-mono text-amber-400 tracking-widest uppercase mt-1">Phase II :: Lineage Audit</p>
+                    </div>
+                    <span class="text-[9px] bg-amber-900/30 border border-amber-500/30 text-amber-400 px-2 py-1 rounded font-mono uppercase tracking-widest">Δ Delta Detector</span>
+                </div>
+
+                <p class="text-xs text-gray-400 leading-relaxed mb-5">
+                    Drop a viral clip. Credence will <span class="text-white">not</span> ask "Is this AI?" — it asks: does this byte sequence match any registered authentic master? If a delta is detected we output exactly where and how.
+                </p>
+
+                <div class="relative border border-dashed border-gray-600 hover:border-amber-400 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer transition-colors">
+                    <input id="compareFile" type="file" accept="video/*,image/*,audio/*" class="absolute inset-0 opacity-0 cursor-pointer"/>
+                    <svg class="w-8 h-8 text-amber-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <p class="text-xs text-gray-300">Drop the suspect clip</p>
+                    <p id="cmpFileName" class="text-[10px] font-mono mt-2 text-gray-500">WAITING FOR PAYLOAD…</p>
+                </div>
+
+                <button id="compareBtn" class="w-full mt-5 bg-amber-500 text-black font-bold text-sm uppercase tracking-widest py-3 rounded-xl hover:bg-white transition-all disabled:opacity-50">
+                    Run Lineage Comparison
+                </button>
+
+                <div id="cmpResult" class="hidden mt-5 p-4 rounded-xl text-xs font-mono break-all"></div>
+            </section>
+        </div>
+
+        <!-- ============== LEDGER VIEW ============== -->
+        <section class="bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Truth Ledger</h2>
+                    <p class="text-[10px] font-mono text-gray-500 tracking-widest uppercase mt-1">Append-only :: SHA-256 Chain</p>
+                </div>
+                <button id="refreshBtn" class="text-[10px] font-mono text-gray-400 hover:text-emerald-400 uppercase tracking-widest transition-colors">↻ Refresh</button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="text-[10px] font-mono uppercase tracking-widest text-gray-500 border-b border-white/10">
+                            <th class="py-3 text-left">Asset ID</th>
+                            <th class="py-3 text-left">Publisher</th>
+                            <th class="py-3 text-left">SHA-256 Fingerprint</th>
+                            <th class="py-3 text-left">Registered</th>
+                            <th class="py-3 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledgerBody" class="font-mono text-gray-300">
+                        <tr><td colspan="5" class="py-10 text-center opacity-40 text-[10px] tracking-[0.3em] uppercase">Loading ledger nodes…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBTX-ZL2jLSlr_qojm4tIxgvw_8dpi3RpI",
+    authDomain: "credence-1b879.firebaseapp.com",
+    projectId: "credence-1b879",
+    storageBucket: "credence-1b879.firebasestorage.app",
+    messagingSenderId: "121067376629",
+    appId: "1:121067376629:web:b9beeeacc55b2b0f665abc"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+/** Browser-native SHA-256 — works without WASM. */
+async function sha256Hex(buffer) {
+    const hashBuf = await crypto.subtle.digest("SHA-256", buffer);
+    return Array.from(new Uint8Array(hashBuf))
+                .map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Lightweight perceptual fingerprint — FNV-64 over a sub-sampled byte set. */
+function perceptualHash(uint8) {
+    if (!uint8.length) return "phash-empty";
+    const step = Math.max(1, Math.floor(uint8.length / 64));
+    let hi = 0xcbf29ce4n, lo = 0x84222325n; // FNV-64 offset basis split
+    let acc = (hi << 32n) | lo;
+    const PRIME = 0x100000001b3n;
+    const MASK  = 0xffffffffffffffffn;
+    for (let i = 0; i < uint8.length; i += step) {
+        acc = ((acc ^ BigInt(uint8[i])) * PRIME) & MASK;
+    }
+    return "phash-" + acc.toString(16).padStart(16, "0");
+}
+
+const LOCAL_LEDGER_KEY = "credence.truthLedger.v1";
+
+function readLocalLedger() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_LEDGER_KEY) || "[]"); }
+    catch { return []; }
+}
+
+function writeLocalLedger(records) {
+    localStorage.setItem(LOCAL_LEDGER_KEY, JSON.stringify(records.slice(0, 500)));
+}
+
+async function signature128(...parts) {
+    const key = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode("credence-demo-signing-key"),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+    );
+    const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(parts.join("|")));
+    return Array.from(new Uint8Array(mac).slice(0, 16))
+        .map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+function mergeRecords(remoteRecords, localRecords) {
+    const seen = new Set();
+    return [...remoteRecords, ...localRecords].filter(r => {
+        const key = r.asset_id || r.sha256;
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
+function htmlEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
+const $ = id => document.getElementById(id);
+const regFile = $('registerFile'),  cmpFile = $('compareFile');
+const regBtn  = $('registerBtn'),   cmpBtn  = $('compareBtn');
+const regOut  = $('regResult'),     cmpOut  = $('cmpResult');
+
+regFile.addEventListener('change', e => {
+    if (e.target.files[0]) $('regFileName').textContent = e.target.files[0].name.toUpperCase();
+});
+cmpFile.addEventListener('change', e => {
+    if (e.target.files[0]) $('cmpFileName').textContent = e.target.files[0].name.toUpperCase();
+});
+
+regBtn.addEventListener('click', async () => {
+    const publisher = $('publisherInput').value.trim();
+    const file = regFile.files[0];
+    if (!publisher || !file) { alert("Publisher identity and master asset both required."); return; }
+    regBtn.disabled = true; regBtn.textContent = "Hashing…";
+    try {
+        const buf = await file.arrayBuffer();
+        const sha = await sha256Hex(buf);
+        const ph  = perceptualHash(new Uint8Array(buf));
+        const record = {
+            asset_id: crypto.randomUUID(),
+            publisher,
+            filename: file.name,
+            byte_size: file.size,
+            sha256: sha,
+            phash:  ph,
+            signature128: await signature128(sha, ph, publisher),
+            registered_at: new Date().toISOString(),
+            ts: serverTimestamp()
+        };
+        try {
+            await addDoc(collection(db, "registry"), record);
+            record.storage = "Firestore";
+        } catch (firestoreErr) {
+            const local = readLocalLedger();
+            local.unshift({ ...record, ts: Date.now(), storage: "Local fallback" });
+            writeLocalLedger(local);
+            record.storage = "Local fallback";
+        }
+        regOut.classList.remove('hidden');
+        regOut.innerHTML =
+            `<p class="text-emerald-400 font-bold uppercase tracking-widest text-[10px] mb-2">Signature Issued</p>` +
+            `<p class="text-white">Publisher: <span class="text-emerald-300">${htmlEscape(publisher)}</span></p>` +
+            `<p>SHA-256: ${htmlEscape(sha)}</p>` +
+            `<p>pHash:   ${htmlEscape(ph)}</p>` +
+            `<p>128-bit signature: ${htmlEscape(record.signature128)}</p>` +
+            `<p class="mt-2 text-gray-500">Asset ${htmlEscape(record.asset_id.slice(0,8))} added to the Truth Ledger (${htmlEscape(record.storage)}).</p>`;
+        loadLedger();
+    } catch (e) {
+        regOut.classList.remove('hidden');
+        regOut.classList.add('border-red-500/30', 'text-red-300', 'bg-red-500/5');
+        regOut.textContent = "Registry intake failed: " + e.message;
+    } finally {
+        regBtn.disabled = false; regBtn.textContent = "Issue Cryptographic Signature";
+    }
+});
+
+cmpBtn.addEventListener('click', async () => {
+    const file = cmpFile.files[0];
+    if (!file) { alert("Suspect derivative required."); return; }
+    cmpBtn.disabled = true; cmpBtn.textContent = "Comparing…";
+    try {
+        const buf = await file.arrayBuffer();
+        const sha = await sha256Hex(buf);
+        const ph  = perceptualHash(new Uint8Array(buf));
+        // Pull every registered master and look for a match.
+        let records = readLocalLedger();
+        try {
+            const snap = await getDocs(query(collection(db, "registry"), orderBy("ts", "desc"), limit(500)));
+            const remote = [];
+            snap.forEach(d => remote.push(d.data()));
+            records = mergeRecords(remote, records);
+        } catch (_) {
+            // Local fallback ledger remains usable when Firebase is unavailable.
+        }
+        let exact = null, perceptualMatch = null;
+        records.forEach(r => {
+            if (r.sha256 === sha && !exact) exact = r;
+            if (r.phash  === ph  && !perceptualMatch) perceptualMatch = r;
+        });
+        cmpOut.classList.remove('hidden', 'bg-amber-500/5','border-amber-500/30','bg-emerald-500/5','border-emerald-500/30','bg-red-500/5','border-red-500/30');
+        if (exact) {
+            cmpOut.classList.add('bg-emerald-500/5','border','border-emerald-500/30','text-emerald-300');
+            cmpOut.innerHTML =
+                `<p class="text-emerald-400 font-bold uppercase tracking-widest text-[10px] mb-2">Exact Match - AUTHENTIC</p>` +
+                `<p>Suspect SHA-256: ${htmlEscape(sha)}</p>` +
+                `<p class="text-white mt-1">Lineage: byte-for-byte identical to registered master from <span class="text-emerald-300">${htmlEscape(exact.publisher)}</span> (${htmlEscape(exact.filename)}).</p>` +
+                `<p class="text-gray-500 mt-2">Registered ${htmlEscape(exact.registered_at)}. Suitable for Sec 65B admissibility.</p>`;
+        } else if (perceptualMatch) {
+            cmpOut.classList.add('bg-amber-500/5','border','border-amber-500/30','text-amber-300');
+            cmpOut.innerHTML =
+                `<p class="text-amber-400 font-bold uppercase tracking-widest text-[10px] mb-2">Delta Detected - DERIVATIVE</p>` +
+                `<p>Suspect SHA-256: ${htmlEscape(sha)}</p>` +
+                `<p>Master pHash matched: ${htmlEscape(perceptualMatch.phash)}</p>` +
+                `<p class="text-white mt-1">Perceptual lineage matches <span class="text-amber-300">${htmlEscape(perceptualMatch.publisher)}</span> master <span class="text-amber-300">${htmlEscape(perceptualMatch.filename)}</span>, but the byte-stream differs.</p>` +
+                `<p class="text-gray-400 mt-2">Likely transformation: container re-encode, audio splice, or frame insertion. Forward to /verify for frame-level lineage breakdown.</p>`;
+        } else {
+            cmpOut.classList.add('bg-red-500/5','border','border-red-500/30','text-red-300');
+            cmpOut.innerHTML =
+                `<p class="text-red-400 font-bold uppercase tracking-widest text-[10px] mb-2">No Match in Registry</p>` +
+                `<p>Suspect SHA-256: ${htmlEscape(sha)}</p>` +
+                `<p class="text-white mt-1">No registered authentic master corresponds to this asset. The clip carries no Proof-of-Truth provenance — treat with elevated caution.</p>`;
+        }
+    } catch (e) {
+        cmpOut.classList.remove('hidden');
+        cmpOut.classList.add('bg-red-500/5','border','border-red-500/30','text-red-300');
+        cmpOut.textContent = "Comparison failed: " + e.message;
+    } finally {
+        cmpBtn.disabled = false; cmpBtn.textContent = "Run Lineage Comparison";
+    }
+});
+
+async function loadLedger() {
+    const body = $('ledgerBody');
+    body.innerHTML = '<tr><td colspan="5" class="py-6 text-center opacity-40 text-[10px] tracking-[0.3em] uppercase">Loading ledger…</td></tr>';
+    try {
+        let records = readLocalLedger();
+        try {
+            const snap = await getDocs(query(collection(db, "registry"), orderBy("ts", "desc"), limit(40)));
+            const remote = [];
+            snap.forEach(d => remote.push(d.data()));
+            records = mergeRecords(remote, records);
+        } catch (_) {
+            // Keep rendering the browser-local ledger.
+        }
+        if (!records.length) {
+            body.innerHTML = '<tr><td colspan="5" class="py-10 text-center opacity-40 text-[10px] tracking-[0.3em] uppercase">Ledger empty — register your first master above.</td></tr>';
+            return;
+        }
+        const rows = records.slice(0, 40).map(r => `
+                <tr class="border-b border-white/5 hover:bg-emerald-500/5 transition-colors slide-up">
+                    <td class="py-3 text-emerald-400">${htmlEscape((r.asset_id||'').slice(0,8))}</td>
+                    <td class="py-3 text-white">${htmlEscape(r.publisher || '-')}</td>
+                    <td class="py-3 text-gray-400 truncate max-w-[280px]" title="${htmlEscape(r.sha256)}">${htmlEscape((r.sha256||'').slice(0,28))}...</td>
+                    <td class="py-3 text-gray-500">${htmlEscape(r.registered_at || '-')}</td>
+                    <td class="py-3 text-right">
+                        <span class="text-[9px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2 py-1 rounded uppercase tracking-widest">${htmlEscape(r.storage || 'Chain Locked')}</span>
+                    </td>
+                </tr>
+            `);
+        body.innerHTML = rows.join('');
+    } catch (e) {
+        body.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-red-400 text-xs">Ledger load failed: ${htmlEscape(e.message)}</td></tr>`;
+    }
+}
+$('refreshBtn').addEventListener('click', loadLedger);
+loadLedger();
+</script>
+</body>
+</html>
