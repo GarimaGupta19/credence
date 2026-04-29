@@ -1,8 +1,3 @@
-Get started by customizing your environment (defined in the .idx/dev.nix file) with the tools and IDE extensions you'll need for your project!
-
-Learn more at https://developers.google.com/idx/guides/customize-idx-env
-
-
 # Credence
 
 Credence is a static Firebase-hosted trust platform with a separate Cloud Run forensic backend.
